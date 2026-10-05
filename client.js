@@ -1,5 +1,5 @@
 /**
- * dsh-appearance —— 浏览器半侧（客户端模块系统要求的 lazy-CJS factory，无构建）
+ * @hmkk/dsh-appearance —— 浏览器半侧（客户端模块系统要求的 lazy-CJS factory，无构建）
  *
  * 数据流：
  *   用户的每一次改动 -> ctx.configForms.get('dsh-appearance').set/unset
@@ -11,7 +11,7 @@
  *   它是官方给第三方留的主题扩展点，天然明暗双态、可撤销、随 HMR/禁用自动回收。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-appearance',
+  id: '@hmkk/dsh-appearance',
   factory(require) {
     'use strict'
     const React = require('react')

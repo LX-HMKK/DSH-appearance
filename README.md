@@ -1,8 +1,8 @@
-# dsh-appearance
+# @hmkk/dsh-appearance
 
 **轻量的字体与主题插件** —— 给 DSH（DeepSeek Harness）桌面端 / Web 端加字体、配色预设、强调色与正文字号。不花哨：只改字体栈和颜色 token，没有动效、背景图或贴图皮肤。
 
-![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-4C8DFF?style=flat-square) ![check](https://img.shields.io/badge/check-54%20assertions-3DA639?style=flat-square)
+![license](https://img.shields.io/badge/license-MIT-3DA639?style=flat-square) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-4C8DFF?style=flat-square) ![check](https://img.shields.io/badge/check-57%20assertions-3DA639?style=flat-square)
 
 ![配色预设预览](assets/theme-preview.png)
 
@@ -43,23 +43,30 @@
 
 ## 装到 DSH
 
-插件是一个**组合包（bundle）**：带 `dsh.bundle.patch` 的 npm 包。
+插件是一个**组合包（bundle）**：带 `dsh.bundle.patch` 的 npm 包，已发布到 npm —— **`@hmkk/dsh-appearance`**。
 
 要求 **DSH 0.2.0-rc.2 或更新**（`package.json` 的 `engines.dsh`）。这个字段是**声明式**的：宿主不会据此拒绝加载，它的用途是说明兼容范围。token 名会随宿主版本变化，换 DSH 版本后跑一次 `npm run verify` 即可核对。
 
-**A. 界面安装（推荐，免命令行）** —— DSH 左侧「Plugins」→「添加插件」，填本仓库的绝对路径（仓库根就是插件包）：
-
-```
-D:\path\to\dsh-appearance
-```
-
-**B. 命令行安装**
+**A. 从 npm 装（推荐，一条命令）**
 
 ```sh
-# 从仓库装
+npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop add @hmkk/dsh-appearance
+```
+
+预构建包，走 npm 安装不会触发构建授权（`allowBuilds`）。
+
+**B. 界面安装（免命令行）** —— DSH 左侧「Plugins」→「添加插件」，填本仓库的绝对路径（仓库根就是插件包）：
+
+```
+D:\path\to\DSH-appearance
+```
+
+**C. 从仓库源码安装**
+
+```sh
 npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop add https://github.com/LX-HMKK/DSH-appearance
 # 或本地目录
-npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop add D:\path\to\dsh-appearance
+npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop add D:\path\to\DSH-appearance
 ```
 
 装完会把这行追加进 profile 的 `dsh.profile.bundles`，**重启一次 DSH**，然后在「设置 → 外观」里用。
@@ -69,8 +76,8 @@ npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop add D:\path\to\ds
 
 在 `$DSH_HOME/profiles/<profile>/` 下做三件事：
 
-1. `package.json`：`dependencies` 加 `"dsh-appearance": "link:<本仓库绝对路径>"`，`dsh.profile.bundles` 数组追加 `"dsh-appearance"`；
-2. `node_modules/dsh-appearance` 建目录联接（junction / symlink）指向**本仓库根**；
+1. `package.json`：`dependencies` 加 `"@hmkk/dsh-appearance": "link:<本仓库绝对路径>"`，`dsh.profile.bundles` 数组追加 `"@hmkk/dsh-appearance"`；
+2. `node_modules/@hmkk/dsh-appearance` 建目录联接（junction / symlink）指向**本仓库根**（scoped 名要先建 `@hmkk/` 目录）；
 3. **在仓库根补一个 peer 链接**：`node_modules/@deepseek-ai/schemastery` → `<profile>/node_modules/@deepseek-ai/schemastery`。
 
 少了第 3 步会踩坑：目录联接会让 Node 按**真实路径**（本仓库）向上找依赖，而 DSH 的运行时包在 profile 里，宿主半侧的 `import '@deepseek-ai/schemastery'` 会直接 ERR_MODULE_NOT_FOUND。
@@ -78,7 +85,7 @@ npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop add D:\path\to\ds
 校验（在 profile 目录里跑，解析链与真实 loader 一致）：
 
 ```powershell
-node -e "import('dsh-appearance').then(m => console.log(m.name, typeof m.apply, Object.keys(m.Config({}))))"
+node -e "import('@hmkk/dsh-appearance').then(m => console.log(m.name, typeof m.apply, Object.keys(m.Config({}))))"
 ```
 
 回滚：删掉依赖与 bundles 条目、删掉两个链接即可（安装前请备份 `package.json`）。
@@ -193,7 +200,7 @@ npm run check     # 两个都跑（提交前必跑）
 ## 卸载与许可
 
 ```sh
-npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop remove dsh-appearance
+npx -y --package @deepseek-ai/dsh dsh plugin --profile desktop remove @hmkk/dsh-appearance
 ```
 
 或在「Plugins → 已安装」里关掉 / 移除；卸载后本插件写入的 token 覆盖层与首屏样式都会一并回收。

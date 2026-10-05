@@ -1,10 +1,27 @@
 {
-  "name": "dsh-appearance",
+  "name": "@hmkk/dsh-appearance",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "轻量的 DSH 字体与主题插件：中英文字体分开选（只列本机已安装的），5 套官方色板预设（含代码块语法高亮），零依赖、零构建。",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LX-HMKK/DSH-appearance.git"
+  },
+  "homepage": "https://github.com/LX-HMKK/DSH-appearance#readme",
+  "bugs": {
+    "url": "https://github.com/LX-HMKK/DSH-appearance/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "theme",
+    "font"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "icon": "./icon.svg",
   "main": "index.js",
   "meta": {

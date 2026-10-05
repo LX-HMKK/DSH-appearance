@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-`dsh-appearance` —— DeepSeek Harness（DSH）桌面端 / Web 端的外观增强插件：更多字体、配色预设、强调色与文字色。
+`@hmkk/dsh-appearance`（仓库 [DSH-appearance](https://github.com/LX-HMKK/DSH-appearance)，npm 同名包）—— DeepSeek Harness（DSH）桌面端 / Web 端的外观增强插件：更多字体、配色预设、强调色与文字色。
 
 全部效果都通过官方主题 token（`--dsw-*` / `--ds-*`）实现：**不修改 DSH 源码、不打包字体文件、零运行时依赖、零构建步骤**。
 
@@ -34,7 +34,7 @@ tools/                   零依赖开发工具
 
 ```sh
 npm run check            # = test + verify，提交前必跑
-npm test                 # 冒烟测试（54 项断言）
+npm test                 # 冒烟测试（57 项断言）
 npm run verify           # token 名 + WCAG 对比度
 npm run hooks:install    # 安装 commit-msg 钩子（新克隆的仓库跑一次）
 ```
@@ -106,3 +106,5 @@ docs(repo): 补充字体许可说明
 
 - 改动插件代码后，link 安装的 checkout 由 HMR 自动重载；**替换版本号必须重启 DSH**。
 - 改 `cordis.patch.yml` 的行 id 等于改设置命名空间，会丢用户已保存的配置。
+- **包名三处必须一致**：`package.json` 的 `name`、`cordis.patch.yml` 的 `name`、`client.js` 的 `load({ id })`（宿主 `export const name` 同值）；`npm test` 有护栏。行 `id` 是设置命名空间，**与包名无关，不要跟着改**。
+- npm 发布：包名 `@hmkk/dsh-appearance`，靠 `publishConfig.access=public` 公开，`package.json` 里**不能有 `private`**。注意 npm 上的 `dsh-appearance` 已被他人占用（owner `ubytoro`），别再改回去。

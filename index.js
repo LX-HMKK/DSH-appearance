@@ -1,5 +1,5 @@
 /**
- * dsh-appearance —— 宿主（Node）半侧
+ * @hmkk/dsh-appearance —— 宿主（Node）半侧
  *
  * 只做两件事：
  *  1. 声明可编辑的 Config。volatile 字段可被设置页读写，并持久化进
@@ -9,7 +9,7 @@
  */
 import Schema from '@deepseek-ai/schemastery'
 
-export const name = 'dsh-appearance'
+export const name = '@hmkk/dsh-appearance'
 
 /**
  * 全部字段都是 volatile：只有 volatile 字段才会进入设置表单并可被用户修改。

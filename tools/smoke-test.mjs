@@ -1,6 +1,6 @@
 
 /**
- * dsh-appearance 冒烟测试：不依赖浏览器，用假 React + 假 ctx 把
+ * @hmkk/dsh-appearance 冒烟测试：不依赖浏览器，用假 React + 假 ctx 把
  * 「注册 -> apply -> 用户改配置 -> 覆盖层重放 -> 页面渲染 -> 导入导出」跑通。
  * 用法: node tools/smoke-test.mjs <插件目录>
  */
@@ -50,10 +50,15 @@ ok('用 html:root 提高特异度（压过 base.css 的 :root）', css.startsWit
 ok('非 volatile 的裸值也能读', host.bootFontCss({ uiFont: 'X', codeFont: '' }) === 'html:root{--dsw-font-family:X}', host.bootFontCss({ uiFont: 'X', codeFont: '' }));
 
 console.log('SECTION 1: 模块契约');
-ok('注册了模块且 id 正确', registration && registration.id === 'dsh-appearance', registration && registration.id);
+/* 包名只有一个真源：package.json。下面三条护栏保证三处声明不会各写各的。 */
+const pkgName = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).name;
+ok('注册了模块且 id 正确（= 包名）', registration && registration.id === pkgName, registration && registration.id);
 const exported = registration.factory(requireStub);
 ok('导出 name', exported.name === 'appearance', exported.name);
 ok('声明了四个服务依赖', JSON.stringify(exported.inject) === JSON.stringify(['slots', 'locale', 'theme', 'configForms']), JSON.stringify(exported.inject));
+ok('client.js 的 load id 等于包名', fs.readFileSync(path.join(root, 'client.js'), 'utf8').includes("id: '" + pkgName + "'"), pkgName);
+ok('cordis.patch.yml 的行 name 等于包名', fs.readFileSync(path.join(root, 'cordis.patch.yml'), 'utf8').includes("name: '" + pkgName + "'"), pkgName);
+ok('宿主半侧 export name 等于包名', host.name === pkgName, host.name);
 
 /* ---------------- 假 ctx ---------------- */
 const zhDict = {};

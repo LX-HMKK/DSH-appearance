@@ -1,5 +1,5 @@
 # ============================================================================
-# dsh-appearance 的组合包层（dsh.bundle.patch）
+# @hmkk/dsh-appearance 的组合包层（dsh.bundle.patch）
 # ----------------------------------------------------------------------------
 # 作用：向配置树插入一行插件。安装本包后，dsl 会把本包追加进 profile 的
 #       dsh.profile.bundles，本文件即成为该层，随 profile 启动生效。
@@ -10,5 +10,5 @@
 # ============================================================================
 - insert:
     - id: dsh-appearance
-      name: 'dsh-appearance'
+      name: '@hmkk/dsh-appearance'
       config: {}
